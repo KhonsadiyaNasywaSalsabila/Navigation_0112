@@ -43,8 +43,55 @@ class _HomePageState extends State<HomePage> {
           },
         ),
       ],
-
-      child: Container(),
+      child: Container(
+        color: MainLayout.backgroundColor,
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            'Hello, User!',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: MainLayout.textTitleColor,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'What do you want to do order today?',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: MainLayout.textSubtitleColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: MainLayout.primaryColor.withOpacity(0.1),
+                    child: Icon(
+                      Icons.person,
+                      color: MainLayout.primaryColor,
+                      size: 28,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
     );
   }
 }
