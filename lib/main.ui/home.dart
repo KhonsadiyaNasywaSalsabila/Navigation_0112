@@ -235,6 +235,92 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               const SizedBox(height: 32),
+
+              if (widget.recentOrders != null) ...[
+                Text(
+                  'Recent Activity',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: MainLayout.textTitleColor,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: MainLayout.inputBorderColor),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.03),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      )
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.check_circle_rounded, color: Colors.green,),
+                          SizedBox(width: 8),
+                          Text(
+                            'Order Successful',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold, 
+                              fontSize: 16, color: Colors.green
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Food: \n${widget.recentOrders!['makanan']}',
+                            style: TextStyle(color: MainLayout.textSubtitleColor),
+                          ),
+                          Text(
+                            'x${widget.recentOrders!['jumlahMakanan']}',
+                            style: const TextStyle(fontWeight: FontWeight.bold)
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Drink: \n${widget.recentOrders!['minuman']}',
+                          style: TextStyle(color: MainLayout.textSubtitleColor)),
+                          Text('x${widget.recentOrders!['jumlahMinuman']}',
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const Divider(),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text('Total Paid', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text(
+                            'Rp ${widget.recentOrders!['totalHarga']}',
+                            style: const TextStyle(fontWeight: FontWeight.bold, color: MainLayout.primaryColor, fontSize: 16),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
