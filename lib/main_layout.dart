@@ -30,6 +30,7 @@ class MainLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: showAppBar
           ? AppBar(
               title: Text(
